@@ -2,8 +2,10 @@
   "name": "lmprice",
   "displayName": "AI Model Prices",
   "description": "Show AI model prices in Cursor/VS Code status bar. Track costs for OpenAI, Anthropic, and more.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "publisher": "hanli",
+  "license": "MIT",
+  "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.96.0"
   },
