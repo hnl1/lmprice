@@ -1,0 +1,58 @@
+{
+  "name": "lmprice",
+  "displayName": "AI Model Prices",
+  "description": "Show AI model prices in Cursor/VS Code status bar. Track costs for OpenAI, Anthropic, and more.",
+  "version": "0.1.0",
+  "publisher": "hanli",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnl1/lmprice"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lmprice-explorer",
+          "title": "AI Prices",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "lmprice-explorer": [
+        {
+          "type": "webview",
+          "id": "lmprice.settingsView",
+          "name": "Model Manager"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "lmprice.openSettings",
+        "title": "Manage AI Models"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.7.2"
+  }
+}
