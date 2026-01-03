@@ -1,0 +1,29 @@
+name: Publish Extension
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+      - '.gitignore'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish to Marketplace
+        # 只有当 package.json 中的版本号更新时，vsce publish 才会实际执行发布
+        run: npx vsce publish -p ${{ secrets.VSCE_PAT }}
